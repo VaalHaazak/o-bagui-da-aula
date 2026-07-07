@@ -1,0 +1,244 @@
+/* Importando fontes temáticas do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- RESET E VARIÁVEIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --bg-color: #0d0e12;
+    --card-bg: #181a23;
+    --accent-color: #ff4757; /* Usada apenas no título geral do Header */
+    --text-color: #ffffff;
+    --text-muted: #a4b0be;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, rgba(255, 71, 87, 0.1) 0%, rgba(13, 14, 18, 0) 100%);
+}
+
+header h1 {
+    font-family: 'Bangers', sans-serif;
+    font-size: 4.5rem;
+    color: var(--text-color);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+}
+
+header h1 span {
+    color: var(--accent-color);
+    font-family: 'Bangers', sans-serif;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+/* --- CONTAINER PRINCIPAL --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- CARDS DE ANIME (DESIGN DINÂMICO) --- */
+.anime-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* Borda inicial sutil usando a cor de acento do próprio anime opaca */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Quando o card recebe o hover, ele brilha com a cor temática do respectivo anime */
+.anime-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--anime-hover-border);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 255, 255, 0.02);
+}
+
+/* Mantém um destaque padrão na borda do card selecionado como principal */
+.card-destaque {
+    border-color: rgba(0, 184, 148, 0.25);
+}
+
+/* Responsividade para computadores */
+@media (min-width: 768px) {
+    .anime-card {
+        grid-template-columns: 300px 1fr;
+    }
+}
+
+/* --- TRATAMENTO DAS IMAGENS DE CAPA --- */
+.anime-cover {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.anime-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (min-width: 768px) {
+    .anime-cover {
+        height: 100%;
+    }
+}
+
+/* Banners simulados caso a imagem falhe */
+.bg-mushoku {
+    background: linear-gradient(135deg, #2d3436, #00b894);
+}
+.bg-onepiece {
+    background: linear-gradient(135deg, #2980b9, #2c3e50);
+}
+.bg-demonslayer {
+    background: linear-gradient(135deg, #111, #950101);
+}
+.bg-fma {
+    background: linear-gradient(135deg, #1c2d42, #2e86de);
+}
+
+/* Conteúdo do Card */
+.anime-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.anime-header h2 {
+    font-family: 'Bangers', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* --- ALINHAMENTO DO ÍCONE COM O TÍTULO --- */
+.title-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre o ícone e o texto do título */
+    margin-bottom: 10px;
+}
+
+.anime-icon {
+    width: 45px;  /* Tamanho ideal para não quebrar o layout */
+    height: 45px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.5)); /* Sombra sutil no ícone */
+    transition: transform 0.3s ease;
+}
+
+/* Efeito divertido: o ícone dá um leve pulo/giro quando passamos o mouse no card */
+.anime-card:hover .anime-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Metadados (Autor e Lançamento) */
+.anime-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-weight: 300;
+}
+
+/* A cor do negrito dos metadados agora muda conforme o anime */
+.anime-meta span strong {
+    color: var(--anime-accent);
+    font-weight: 600;
+}
+
+/* Sinopse */
+.anime-synopsis {
+    color: #dfe4ea;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.anime-synopsis strong {
+    font-weight: 600;
+}
+
+/* Personagens */
+.anime-characters {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+/* O título "Personagens Principais" acompanha a cor temática do card */
+.anime-characters h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--anime-accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.char-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.char-badge {
+    background-color: rgba(255, 255, 255, 0.04);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
+}
+
+/* As badges acendem com a cor do anime ao passar o mouse */
+.char-badge:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--anime-accent);
+    color: var(--text-color);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 60px;
+}
